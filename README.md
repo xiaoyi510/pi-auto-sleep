@@ -12,7 +12,7 @@ The default is **30 minutes of inactivity and confirmed loss of focus**. Running
 | --- | --- | --- | --- |
 | macOS | `pi` | Bash, same PID | Local ARM64, Node 26 |
 | Linux | `pi` | Bash, same PID | Debian ARM64, Node 24 |
-| Windows | `pi-sleep run` | Node supervisor, new Pi PID on wake | Native ConPTY and CIM tests included, pending Windows run |
+| Windows | `pi-sleep run` | Node supervisor, new Pi PID on wake | Windows CI exercises native ConPTY and CIM |
 
 Use the Node.js distribution of `@earendil-works/pi-coding-agent` (tested with 1.10.0) and Node 24 LTS or newer. Node 22.19+ is allowed by the package. The Unix backend needs `process.execve`, `/bin/bash`, `/bin/stty`, `ps` (procps on Linux) and a controlling terminal. WSL follows the Linux path. Windows uses the system Windows PowerShell and CIM. Rex is optional. RPC, JSON and print modes do not start a sleep timer.
 

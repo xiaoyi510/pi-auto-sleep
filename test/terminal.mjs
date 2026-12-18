@@ -77,6 +77,7 @@ terminal.onExit((result) => {
 });
 const text = () => stripVTControlCharacters(output).replace(/\s/g, "");
 async function waitFor(predicate, description) {
+  console.log(`Checking ${description}`);
   const end = Date.now() + 30000;
   while (Date.now() < end) {
     if (predicate()) return;
@@ -119,10 +120,20 @@ try {
   assert.equal(reported().length, 0);
   assert.equal(fs.readFileSync(session, "utf8").includes("💤"), false);
   console.log("PASS supervisor, same history, Enter, focus, paste, status and clean quit");
+} catch (error) {
+  // Log before cleanup so a stalled ConPTY teardown cannot hide the failing step.
+  console.error(error);
+  throw error;
 } finally {
   if (!exit) {
     terminal.kill();
     await delay(500);
+  } else if (process.platform === "win32") {
+    // @lydell/node-pty beta.19 closes the output pipe on normal exit but only
+    // disposes its ConPTY worker on kill. Release the test harness resources
+    // directly after onExit, without sending a signal to an exited PID.
+    terminal._agent._conoutSocketWorker.dispose();
+    terminal._agent._inSocket.destroy();
   }
   fs.rmSync(home, { recursive: true, force: true, maxRetries: 6, retryDelay: 100 });
 }

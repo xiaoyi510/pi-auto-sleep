@@ -32,7 +32,7 @@ pi-sleep run
 | --- | --- | --- | --- |
 | macOS | `pi` | 同 PID 切换到 Bash | ARM64、Node 26 |
 | Linux | `pi` | 同 PID 切换到 Bash | Debian ARM64、Node 24 |
-| Windows | `pi-sleep run` | Node 启动器等候，唤醒后 Pi 更换 PID | 已提供原生测试，待 Windows 实机验证 |
+| Windows | `pi-sleep run` | Node 启动器等候，唤醒后 Pi 更换 PID | Windows CI 覆盖原生 ConPTY 和 CIM |
 
 ### macOS 和 Linux
 
