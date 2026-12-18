@@ -36,7 +36,7 @@
     "session.js",
     "wake.sh",
     "windows.js",
-    "README.zh-CN.md"
+    "README.en.md"
   ],
   "os": [
     "darwin",
