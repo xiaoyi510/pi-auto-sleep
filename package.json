@@ -1,0 +1,71 @@
+{
+  "name": "pi-auto-sleep",
+  "version": "0.2.0",
+  "description": "Release idle Pi terminal sessions and resume their exact saved history on focus or Enter",
+  "keywords": [
+    "idle",
+    "pi-coding-agent",
+    "pi-package",
+    "sleep",
+    "terminal"
+  ],
+  "license": "MIT",
+  "author": "xiaoyi510 (https://github.com/xiaoyi510)",
+  "homepage": "https://github.com/xiaoyi510/pi-auto-sleep#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaoyi510/pi-auto-sleep.git"
+  },
+  "bugs": { "url": "https://github.com/xiaoyi510/pi-auto-sleep/issues" },
+  "bin": {
+    "pi-sleep": "./list.mjs"
+  },
+  "files": [
+    "activity.js",
+    "focus.js",
+    "handoff.js",
+    "index.js",
+    "launcher.js",
+    "list.mjs",
+    "policy.js",
+    "process-guard.js",
+    "registry.js",
+    "resume.mjs",
+    "rex-label.mjs",
+    "runtime.js",
+    "session.js",
+    "wake.sh",
+    "windows.js",
+    "README.zh-CN.md"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:terminal": "node test/terminal.mjs",
+    "test:unix": "python3 -B test/pty_check.py --guards && python3 -B test/pty_check.py --upgrade && python3 -B test/pty_check.py --changed"
+  },
+  "devDependencies": {
+    "@lydell/node-pty": "1.2.0-beta.19"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.10.0"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "pi": {
+    "extensions": [
+      "./index.js"
+    ]
+  }
+}

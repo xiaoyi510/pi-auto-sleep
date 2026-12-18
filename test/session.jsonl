@@ -1,0 +1,3 @@
+{"type":"session","version":3,"id":"019ab154-b265-7142-a63f-8816f190f88c","timestamp":"2026-01-01T00:00:00.000Z","cwd":"/"}
+{"type":"message","id":"10000001","parentId":null,"timestamp":"2026-01-01T00:00:01.000Z","message":{"role":"user","content":[{"type":"text","text":"SLEEP_HISTORY_OK"}],"timestamp":1767225601000}}
+{"type":"message","id":"10000002","parentId":"10000001","timestamp":"2026-01-01T00:00:02.000Z","message":{"role":"assistant","content":[{"type":"text","text":"SLEEP_RESPONSE_OK"}],"api":"anthropic-messages","provider":"anthropic","model":"claude-sonnet-4-5","usage":{"input":1,"output":1,"cacheRead":0,"cacheWrite":0,"totalTokens":2,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"stop","timestamp":1767225602000}}
