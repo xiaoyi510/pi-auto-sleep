@@ -1,6 +1,9 @@
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
+// The first PowerShell launch on a fresh Windows host can take over five seconds.
+let coldStart = true;
+
 // Never include the session path, label, environment values or user input in PowerShell code.
 function query(script) {
   const exe = path.win32.join(
@@ -19,8 +22,10 @@ function query(script) {
       "-Command",
       "$ErrorActionPreference='Stop'; " + script,
     ],
-    { encoding: "utf8", windowsHide: true, timeout: 5000, stdio: ["ignore", "pipe", "ignore"] },
+    { encoding: "utf8", windowsHide: true, timeout: coldStart ? 15000 : 5000, stdio: ["ignore", "pipe", "ignore"] },
   );
+  coldStart = false;
+  if (result.error?.code === "ETIMEDOUT") throw Error("Windows 进程检查超时");
   if (result.status !== 0) throw Error("Windows 进程检查失败，请检查 PowerShell 和 CIM");
   return { value: JSON.parse(result.stdout.trim()), pid: result.pid };
 }
